@@ -1,0 +1,40 @@
+{
+  "name": "@knotix-labs/rpc-connector",
+  "version": "0.1.0",
+  "description": "Unified blockchain RPC connector with failover, batching, and caching",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx tests/cli.ts smoke",
+    "test:eth": "tsx tests/cli.ts ethereum getLatestBlock",
+    "test:bsc": "tsx tests/cli.ts bsc getLatestBlock",
+    "test:polygon": "tsx tests/cli.ts polygon getLatestBlock",
+    "test:avax": "tsx tests/cli.ts avalanche getLatestBlock",
+    "test:sol": "tsx tests/cli.ts solana getLatestBlock",
+    "test:btc": "tsx tests/cli.ts bitcoin getLatestBlock",
+    "test:ltc": "tsx tests/cli.ts litecoin getLatestBlock",
+    "test:xlm": "tsx tests/cli.ts stellar getLatestBlock",
+    "test:trx": "tsx tests/cli.ts tron getLatestBlock",
+    "cli": "tsx tests/cli.ts"
+  },
+  "devDependencies": {
+    "tsx": "^4.7.0",
+    "typescript": "^5.4.0"
+  },
+  "engines": {
+    "node": ">=21.0.0"
+  },
+  "keywords": ["blockchain", "rpc", "ethereum", "solana", "bitcoin", "stellar", "web3"],
+  "license": "MIT"
+}
